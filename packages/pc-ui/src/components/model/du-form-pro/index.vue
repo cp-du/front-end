@@ -1,29 +1,36 @@
 <template>
-    <el-form ref="formRef" :rules="rules" :class="['du-form-pro', { 'border': props.border }]"
+    <el-form
+        ref="formRef" :rules="rules" :class="['du-form-pro', { 'border': props.border }]"
         v-bind="mergeProps($attrs, props)" :model="formData" :style="formStyle">
         <template v-if="!props.groupable">
-            <el-form-item v-if="!props.border" class="du-form-item" v-for="item in visibleControls" :key="item.name"
-                :prop="item.name" :style="{ 'grid-column': `span ${item.span || 1}` }" :label="item.caption">
-                <template #label="{ label }">
-                    <slot :name="`label-${item.name}`">
-                        {{ label }}
-                        <el-tooltip v-if="item.description" :content="item.description">
-                            <span class="iconfont-base">&#xe76a;</span>
-                        </el-tooltip>
+            <template v-if="!props.border">
+                <el-form-item
+                    v-for="item in visibleControls" :key="item.name" class="du-form-item"
+                    :prop="item.name" :style="{ 'grid-column': `span ${item.span || 1}` }" :label="item.caption">
+                    <template #label="{ label }">
+                        <slot :name="`label-${item.name}`">
+                            {{ label }}
+                            <el-tooltip v-if="item.description" :content="item.description">
+                                <span class="iconfont-base">&#xe76a;</span>
+                            </el-tooltip>
+                        </slot>
+                    </template>
+                    <slot :name="item.name" :control="item" :form-data="formData">
+                        <control-widget
+                            :model-value="formData[item.name]"
+                            :model-label="getDisplayName(`${item.name}_name`)"
+                            :form-data="formData"
+                            mode="form" :control="item"
+                            @update:model-value="(val) => setFormDataByField(item, val)" @update:model-label="(val) => setDisplayName(val, `${item.name}_name`)" @change="onControlChange" />
                     </slot>
-                </template>
-                <slot :name="item.name" :control="item" :form-data="formData">
-                    <control-widget :modelValue="formData[item.name]"
-                        @update:modelValue="(val) => setFormDataByField(item, val)"
-                        :modelLabel="getDisplayName(`${item.name}_name`)"
-                        @update:modelLabel="(val) => setDisplayName(val, `${item.name}_name`)" :form-data="formData"
-                        @change="onControlChange" mode="form" :control="item" />
-                </slot>
-            </el-form-item>
+                </el-form-item>
+            </template>
 
-            <el-descriptions v-else :column="column" border :label-width="labelWidth"
+            <el-descriptions
+                v-else :column="column" border :label-width="labelWidth"
                 :direction="props.labelPosition === 'top' ? 'vertical' : 'horizontal'">
-                <el-descriptions-item v-for="item in visibleControls" :key="item.name"
+                <el-descriptions-item
+                    v-for="item in visibleControls" :key="item.name"
                     :label-align="props.labelPosition === 'left' ? 'left' : 'right'"
                     :label-class-name="getControlProperty(item, 'required', 'form') ? 'is-required' : ''">
                     <template #label>
@@ -34,14 +41,16 @@
                             </el-tooltip>
                         </slot>
                     </template>
-                    <el-form-item class="du-form-item" :prop="item.name"
+                    <el-form-item
+                        class="du-form-item" :prop="item.name"
                         :style="{ 'grid-column': `span ${item.span || 1}` }">
                         <slot :name="item.name" :control="item" :form-data="formData">
-                            <control-widget :modelValue="formData[item.name]"
-                                @update:modelValue="(val) => setFormDataByField(item, val)"
-                                :modelLabel="getDisplayName(`${item.name}_name`)"
-                                @update:modelLabel="(val) => setDisplayName(val, `${item.name}_name`)"
-                                :form-data="formData" @change="onControlChange" mode="form" :control="item" />
+                            <control-widget
+                                :model-value="formData[item.name]"
+                                :model-label="getDisplayName(`${item.name}_name`)"
+                                :form-data="formData"
+                                mode="form"
+                                :control="item" @update:model-value="(val) => setFormDataByField(item, val)" @update:model-label="(val) => setDisplayName(val, `${item.name}_name`)" @change="onControlChange" />
                         </slot>
                         <template #error="{ error }">
                             <span class="border-custom-error">{{ error }}</span>
@@ -56,7 +65,8 @@
             <div v-for="group in groupControls" :key="group.groupName" class="du-form-group">
                 <du-title>{{ group.groupName }}</du-title>
                 <div v-if="!props.border" class="du-form-group-content" :style="groupStyle">
-                    <el-form-item class="du-form-item" v-for="item in group.controls" :key="item.name" :prop="item.name"
+                    <el-form-item
+                        v-for="item in group.controls" :key="item.name" class="du-form-item" :prop="item.name"
                         :style="{ 'grid-column': `span ${item.span || 1}` }" :label="item.caption">
                         <template #label="{ label }">
                             <slot :name="`label-${item.name}`">
@@ -67,19 +77,22 @@
                             </slot>
                         </template>
                         <slot :name="item.name" :control="item" :form-data="formData">
-                            <control-widget :modelValue="formData[item.name]"
-                                @update:modelValue="(val) => setFormDataByField(item, val)"
-                                :modelLabel="getDisplayName(`${item.name}_name`)"
-                                @update:modelLabel="(val) => setDisplayName(val, `${item.name}_name`)"
-                                :form-data="formData" @change="onControlChange" mode="form" :control="item" />
+                            <control-widget
+                                :model-value="formData[item.name]"
+                                :model-label="getDisplayName(`${item.name}_name`)"
+                                :form-data="formData"
+                                mode="form"
+                                :control="item" @update:model-value="(val) => setFormDataByField(item, val)" @update:model-label="(val) => setDisplayName(val, `${item.name}_name`)" @change="onControlChange" />
                         </slot>
 
 
                     </el-form-item>
                 </div>
-                <el-descriptions v-else :column="column" border :label-width="borderLabelWidth"
+                <el-descriptions
+                    v-else :column="column" border :label-width="borderLabelWidth"
                     :direction="props.labelPosition === 'top' ? 'vertical' : 'horizontal'">
-                    <el-descriptions-item v-for="item in group.controls" :key="item.name"
+                    <el-descriptions-item
+                        v-for="item in group.controls" :key="item.name"
                         :label-align="props.labelPosition === 'left' ? 'left' : 'right'"
                         :label-class-name="getControlProperty(item, 'required', 'form') ? 'is-required' : ''">
                         <slot :name="`label-${item.name}`" :label="item.caption">
@@ -88,14 +101,16 @@
                                 <span class="iconfont-base">&#xe76a;</span>
                             </el-tooltip>
                         </slot>
-                        <el-form-item class="du-form-item" :prop="item.name"
+                        <el-form-item
+                            class="du-form-item" :prop="item.name"
                             :style="{ 'grid-column': `span ${item.span || 1}` }">
                             <slot :name="item.name" :control="item" :form-data="formData">
-                                <control-widget :modelValue="formData[item.name]"
-                                    @update:modelValue="(val) => setFormDataByField(item, val)"
-                                    :modelLabel="getDisplayName(`${item.name}_name`)"
-                                    @update:modelLabel="(val) => setDisplayName(val, `${item.name}_name`)"
-                                    :form-data="formData" @change="onControlChange" mode="form" :control="item" />
+                                <control-widget
+                                    :model-value="formData[item.name]"
+                                    :model-label="getDisplayName(`${item.name}_name`)"
+                                    :form-data="formData"
+                                    mode="form"
+                                    :control="item" @update:model-value="(val) => setFormDataByField(item, val)" @update:model-label="(val) => setDisplayName(val, `${item.name}_name`)" @change="onControlChange" />
                             </slot>
                             <template #error="{ error }">
                                 <span class="border-custom-error">{{ error }}</span>
@@ -116,7 +131,7 @@ import { ElTooltip, ElForm, ElFormItem, ElDescriptions, ElDescriptionsItem, type
 import { cloneDeep } from 'es-toolkit';
 import type { DuFormProProps, DuFormProEmit, FormData, DuFormProExpose } from './index'
 import type { FormControl, Control } from '@/typings/model';
-import DuTitle from '../../base/du-title/index.vue'
+import DuTitle from '../../basic/du-title/index.vue'
 import ControlWidget from '../../controls/control-widget/index.vue'
 import { getControlProperty } from '@/utils/index'
 import { useModelHook } from '@/hooks/index'

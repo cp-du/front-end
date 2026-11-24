@@ -6,14 +6,15 @@
         <du-button link type="primary" :disabled="props.disabled" @click="dialogRef?.open()">编辑</du-button>
     </template>
     <du-dialog ref="dialogRef" width="1000" title="组件参数" @confirm="onConfirm">
-        <MonacoEditor v-bind="mergeProps($attrs, props)" :value="value" @update:value="updateValue"
-            style="height:800px" />
+        <MonacoEditor
+            v-bind="mergeProps($attrs, props)" :value="value" style="height:800px"
+            @update:value="updateValue" />
     </du-dialog>
 </template>
 <script setup lang="ts">
 import { mergeProps, watch, ref, useTemplateRef } from 'vue';
 import MonacoEditor from '@guolao/vue-monaco-editor'
-import DuButton from '@/components/base/du-button';
+import DuButton from '@/components/basic/du-button';
 import DuDialog from '@/components/feedback/du-dialog';
 import type { DuEditorProps, DuEditorEmits } from './index'
 defineOptions({ name: 'DuEditor' })

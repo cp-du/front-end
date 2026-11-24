@@ -2,7 +2,8 @@
     <template v-if="props.readonly">
         {{ props.modelValue || '-' }}
     </template>
-    <el-date-picker style="width: 100%;" v-else v-bind="mergeProps($attrs, props)" v-model="value"
+    <el-date-picker
+        v-else v-bind="mergeProps({ style: 'width: 100%;' }, $attrs, props)" v-model="value"
         @change="onDatePickerChange" />
 </template>
 <script setup lang="ts">

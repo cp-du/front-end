@@ -1,4 +1,4 @@
-import { computed, inject, toValue, watch, type MaybeRefOrGetter } from "vue"
+import { computed, inject, toValue, type MaybeRefOrGetter } from "vue"
 import type { ComponentSize } from "element-plus";
 
 export type ConfigProviderProps = {

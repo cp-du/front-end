@@ -1,20 +1,19 @@
 import type { App, Component, Plugin } from 'vue'
-import ElementPlus from 'element-plus'
 import VxeUITable from 'vxe-table'
 import { VxeUI } from 'vxe-table'
 import 'vxe-table/lib/style.css'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
-import '@/styles/index.scss'
-import "@/styles/iconfont/colorfull/iconfont.js"
+import '@/assets/styles/index.scss'
+import "@/assets/iconfont/colorfull/iconfont.js"
 
 import { store } from '@du/utils'
 
 // views
-import Login from '@/views/login/index.vue'
-import NotFound from '@/views/not-found/index.vue'
-import Model from '@/views/model/index.vue'
-import ModelView from '@/views/model/view.vue'
+import Login from '@/components/views/login/index.vue'
+import NotFound from '@/components/views/not-found/index.vue'
+import Model from '@/components/views/model/index.vue'
+import ModelView from '@/components/views/model/view.vue'
 // layouts
 import { LayoutHeader, LayoutMenu, RootLayout, ToggleTheme, ToggleLanguage, ToggleSize } from '@/layouts'
 import {
@@ -141,7 +140,7 @@ export function install(app: App) {
     document.documentElement.style.setProperty('--vxe-ui-font-family', `${fontFamily}, system-ui, sans-serif`);
     store.setStorage('fontFamily', fontFamily)
     app.use(VxeUITable)
-    app.use(ElementPlus)
+    // app.use(ElementPlus)
 
     // 初始化执行一次当前的主题设置
     const theme = (store.getStorage<'light' | 'dark'>('theme') || "light") as 'light' | 'dark'

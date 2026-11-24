@@ -14,7 +14,7 @@
     </el-dropdown>
 </template>
 <script setup lang="ts">
-import DuButton from '../components/base/du-button';
+import DuButton from '../components/basic/du-button';
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus';
 import { inject, onMounted } from 'vue'
 import { store } from '@du/utils'

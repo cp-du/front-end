@@ -17,8 +17,7 @@ const TYPE_ICON_MAP = {
 export class DuMessageBox {
     constructor() { }
     alert(message: string, title: string, options: any) {
-        // Implement custom alert logic here
-        console.log(`Alert: ${title} - ${message}`, options)
+        return ElMessageBox.alert(message, title, { ...DefaultOptions, ...options });
     }
 
     static async confirm(message: string, title: string, options: ElMessageBoxOptions) {

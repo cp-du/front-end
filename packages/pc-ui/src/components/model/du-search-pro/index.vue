@@ -1,19 +1,23 @@
 <template>
-    <el-form ref="formRef" class="du-search-pro" v-bind="elFormProps" :rules="rules" :model="searchData"
+    <el-form
+        ref="formRef" class="du-search-pro" v-bind="elFormProps" :rules="rules" :model="searchData"
         :style="searchStyle">
         <template v-for="index in renderSpans" :key="index">
 
-            <el-form-item class="du-search-item" :prop="effectControls[index - 1].name"
-                :style="{ 'grid-column': `span ${getControlProperty(effectControls[index - 1], 'span', 'search') || 1}` }"
-                v-if="effectControls[index - 1]" :label="effectControls[index - 1].caption">
-                <slot :name="effectControls[index - 1].name" :control="effectControls[index - 1]"
+            <el-form-item
+                v-if="effectControls[index - 1]" class="du-search-item"
+                :prop="effectControls[index - 1].name"
+                :style="{ 'grid-column': `span ${getControlProperty(effectControls[index - 1], 'span', 'search') || 1}` }" :label="effectControls[index - 1].caption">
+                <slot
+                    :name="effectControls[index - 1].name" :control="effectControls[index - 1]"
                     :form-data="searchData">
-                    <control-widget :modelValue="searchData[effectControls[index - 1].name]"
-                        @update:modelValue="(val) => setSearchDataByKey(effectControls[index - 1].name, val)"
-                        :modelLabel="getDisplayName(`${effectControls[index - 1].name}_name`)"
-                        @update:modelLabel="(val) => setDisplayName(val, `${effectControls[index - 1].name}_name`)"
-                        :form-data="searchData" @change="onControlChange" mode="search"
-                        :control="effectControls[index - 1]" />
+                    <control-widget
+                        :model-value="searchData[effectControls[index - 1].name]"
+                        :model-label="getDisplayName(`${effectControls[index - 1].name}_name`)"
+                        :form-data="searchData"
+                        mode="search"
+                        :control="effectControls[index - 1]" @update:model-value="(val) => setSearchDataByKey(effectControls[index - 1].name, val)" @update:model-label="(val) => setDisplayName(val, `${effectControls[index - 1].name}_name`)"
+                        @change="onControlChange" />
                 </slot>
             </el-form-item>
 
@@ -36,7 +40,7 @@
 <script setup lang="ts">
 import { computed, watch, ref, useTemplateRef } from 'vue';
 import { ElForm, ElFormItem, type FormRules, type FormItemRule } from 'element-plus'
-import DuButton from '@/components/base/du-button';
+import DuButton from '@/components/basic/du-button';
 import ControlWidget from '../../controls/control-widget/index.vue'
 import type { DuSearchProProps, DuSearchProEmit, SearchData } from './index'
 import { getControlProperty } from '@/utils/index'

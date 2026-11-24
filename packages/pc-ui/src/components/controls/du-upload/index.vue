@@ -1,5 +1,6 @@
 <template>
-    <el-upload class="du-upload" v-bind="mergeProps($attrs, props)" :disabled="disabled" :headers="headers" name="files"
+    <el-upload
+        class="du-upload" v-bind="mergeProps($attrs, props)" :disabled="disabled" :headers="headers" name="files"
         :data="data" :action="action" :file-list="fileList" :on-exceed="onExceed" :before-upload="beforeUpload"
         :on-change="onChange" :on-success="onSuccess" :on-error="onError" :on-progress="onProgress">
         <du-button v-if="!props.readonly" :icon="Upload" :disabled="disabled" :loading="loading">
@@ -8,20 +9,23 @@
         </du-button>
         <template #tip>
             <div v-if="!props.readonly" class="el-upload__tip">{{ tip }}</div>
-            <slot name="files" :files="fileList" :on-preview="onPreview" :on-download="onDownload"
+            <slot
+                name="files" :files="fileList" :on-preview="onPreview" :on-download="onDownload"
                 :on-remove="onRemove">
                 <div class="file-list-content">
-                    <div class="file-item" v-for="item in fileList" :key="item.id">
+                    <div v-for="item in fileList" :key="item.id" class="file-item">
                         <span class="iconfont-base" v-html="getFileIcon(getFileType(item.name))"></span>
                         <span class="file-name">{{ item.name }}</span>
-                        <du-button link class="action" v-if="fileCanView(getFileType(item.name))"
+                        <du-button
+                            v-if="fileCanView(getFileType(item.name))" link class="action"
                             @click="onPreview(item)">
                             <span class="iconfont-base">&#xe7a1;</span>
                         </du-button>
                         <du-button link class="action" @click="onDownload(item)">
                             <span class="iconfont-base">&#xe7a7;</span>
                         </du-button>
-                        <du-button v-if="!props.readonly" :disabled="props.disabled" link class="action"
+                        <du-button
+                            v-if="!props.readonly" :disabled="props.disabled" link class="action"
                             @click="onRemove(item)">
                             <span class="iconfont-base">&#xe7ad;</span>
                         </du-button>
@@ -43,7 +47,7 @@ import type { DuUploadProps, DuUploadEmits, FileItem, FileResponse } from './ind
 import { store, Http } from '@du/utils'
 import { PdfTypes, WordTypes, ExcelTypes, PptTypes, TextTypes, MarkdownTypes, EditorTypes, ImageTypes, VideoTypes, AudioTypes, ArchiveTypes, FileTypeIconMap, ViewableTypes } from './const.js'
 import DuViewer from "../../feedback/du-viewer/index.js"
-import DuButton from '@/components/base/du-button';
+import DuButton from '@/components/basic/du-button';
 
 const http = new Http({ baseURL: '/api' })
 
@@ -273,7 +277,7 @@ function onPreview(item: FileItem) {
     if (fileCanView(getFileType(item.name)) && item.url) {
         duViewerRef.value?.show(item.url, getFileType(item.name))
     } else {
-        console.error('该文件无法预览')
+        ElMessage.warning('该文件无法预览')
     }
 }
 

@@ -1,11 +1,12 @@
 <template>
-    <el-dialog ref="dialogRef" class="du-dialog" v-bind="mergeProps($attrs, props)" v-model="visible"
+    <el-dialog
+        ref="dialogRef" v-bind="mergeProps({ class: 'du-dialog' }, $attrs, props)" v-model="visible"
         header-class="du-dialog__header" body-class="du-dialog__body" footer-class="du-dialog__footer">
-        <template #header v-if="$slots.header">
+        <template v-if="$slots.header" #header>
             <slot name="header" />
         </template>
         <slot ref="bodyRef" />
-        <template #footer v-if="$slots.footer || cancelButton?.enable || confirmButton?.enable">
+        <template v-if="$slots.footer || cancelButton?.enable || confirmButton?.enable" #footer>
             <slot name="footer">
                 <du-button v-if="cancelButton?.enable" @click="onCancel">{{ cancelButton?.text
                 }}</du-button>
@@ -66,10 +67,6 @@ const cancelButton = computed(() => ({
 }));
 
 const dialogRef = useTemplateRef<InstanceType<typeof ElDialog>>('dialogRef');
-
-function beforeClose(done: () => void) {
-    props.beforeClose?.(done);
-}
 
 function onConfirm() {
     emits('confirm', () => {

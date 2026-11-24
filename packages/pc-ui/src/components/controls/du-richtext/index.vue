@@ -1,10 +1,12 @@
 <template>
     <div :class="['du-editor', props.readonly ? 'du-editor--readonly' : '']">
-        <Toolbar v-if="!props.readonly" style="border-bottom: 1px solid var(--el-border-color)" :editor="editorRef"
-            :defaultConfig="toolbarConfig" mode="default" />
-        <Editor @onChange="onEditorChange" style="height: 500px; overflow-y: hidden;" :modelValue="value"
-            @update:modelValue="updateValue" :defaultConfig="editorConfig" mode="default" @onCreated="handleCreated"
-            :readOnly="true" />
+        <Toolbar
+            v-if="!props.readonly" style="border-bottom: 1px solid var(--el-border-color)" :editor="editorRef"
+            :default-config="toolbarConfig" mode="default" />
+        <Editor
+            style="height: 500px; overflow-y: hidden;" :model-value="value" :default-config="editorConfig"
+            mode="default" :read-only="true" @on-change="onEditorChange" @update:model-value="updateValue"
+            @on-created="handleCreated" />
     </div>
 </template>
 

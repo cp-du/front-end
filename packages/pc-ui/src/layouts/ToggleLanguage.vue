@@ -7,7 +7,7 @@
 import { inject } from 'vue';
 import { useI18n } from "vue-i18n";
 import { store } from '@du/utils'
-import DuButton from '../components/base/du-button';
+import DuButton from '../components/basic/du-button';
 import type { DuProviderProps } from '../components/layout/du-provider';
 defineOptions({ name: 'ToggleLanguage' })
 

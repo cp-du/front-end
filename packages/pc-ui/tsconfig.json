@@ -21,6 +21,7 @@
         "outDir": "./dist/types"
     },
     "include": [
+        "package.json",
         "src/**/*",
         "src/**/*.json"
     ]

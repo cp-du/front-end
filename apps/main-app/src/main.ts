@@ -11,80 +11,14 @@ import "@du/pc-ui/dist/pc-ui.css";
 import { install } from '@du/pc-ui'
 import { store } from '@du/utils'
 import { setupLocale } from "@/locale"
-import { ElTooltip, ElButton } from 'element-plus';
 
 import './style.scss'
-
-// Node：所有节点类型，包含元素、文本、注释
-// Element：元素及容器类型
-const renderer = createRenderer<Node, Element>({
-    // 创建元素
-    createElement(tag) {
-        return document.createElement(tag);
-    },
-
-    // 插入或移动节点
-    insert(node, parent, anchor = null) {
-        parent.insertBefore(node, anchor);
-    },
-
-    // 删除节点
-    remove(node) {
-        node.parentNode?.removeChild(node);
-    },
-
-    // 更新属性：此示例仅支持普通 HTML attribute
-    patchProp(el, key, prevValue, nextValue) {
-        if (nextValue == null) {
-            el.removeAttribute(key);
-        } else {
-            el.setAttribute(key, String(nextValue));
-        }
-    },
-
-    createText(text) {
-        return document.createTextNode(text);
-    },
-
-    createComment(text) {
-        return document.createComment(text);
-    },
-
-    setText(node, text) {
-        node.nodeValue = text;
-    },
-
-    setElementText(el, text) {
-        el.textContent = text;
-    },
-
-    parentNode(node) {
-        return node.parentElement;
-    },
-
-    nextSibling(node) {
-        return node.nextSibling;
-    },
-});
 
 
 
 async function bootstrap() {
     const app = createApp(App);
 
-    app.directive('title', {
-        mounted(el: HTMLInputElement, binding) {
-            // el.style.overflow = 'hidden';
-            // el.style.textOverflow = 'ellipsis';
-            // el.style.whiteSpace = 'nowrap';
-            const elHtml = el.innerHTML;
-            el.innerHTML = ""
-            renderer.render(
-                h(ElButton, { content: binding.value, trigger: 'hover' }, { default: () => elHtml }),
-                el
-            )
-        }
-    })
     install(app)
     const menus = store.getStorage<MenuNode[]>('menus') || []
 

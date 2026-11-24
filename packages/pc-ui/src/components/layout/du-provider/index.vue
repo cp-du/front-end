@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { provide, computed, watch, toValue } from "vue";
+import { provide, computed } from "vue";
 import { ElConfigProvider } from 'element-plus'
 import { store } from '@du/utils'
 import zh from 'element-plus/es/locale/lang/zh-cn'
@@ -23,9 +23,6 @@ const props = withDefaults(defineProps<DuProviderProps>(), {
     size: (store.getStorage<'large' | 'default' | 'small'>('size') || "default") as DuProviderProps['size'],
 });
 
-watch(() => props.size, (newVal) => {
-    console.log('vide size changed:', newVal)
-})
 
 
 const locale = computed(() => props.locale);

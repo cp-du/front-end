@@ -9,6 +9,6 @@ import { Control, ControlMode } from "@/typings/model"
  */
 export function getControlProperty<T extends Control>(control: T, property: keyof T, mode?: ControlMode): T[keyof T] {
     const modeProperty = `${mode}.${String(property)}` as keyof T;
-    if (control.hasOwnProperty(modeProperty)) return control[modeProperty];
+    if (Object.prototype.hasOwnProperty.call(control, modeProperty)) return control[modeProperty];
     return control[property];
 }

@@ -2,7 +2,8 @@
     <template v-if="props.readonly">
         {{ value === props.activeValue ? props.activeText : value === props.inactiveValue ? props.inactiveText : '-' }}
     </template>
-    <el-switch v-else v-bind="mergeProps($attrs, props)" :modelValue="value" @update:modelValue="updateValue"
+    <el-switch
+        v-else v-bind="mergeProps($attrs, props)" :model-value="value" @update:model-value="updateValue"
         @change="onSwitchChange" />
 </template>
 <script setup lang="ts">

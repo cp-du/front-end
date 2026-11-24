@@ -1,68 +1,79 @@
 <template>
-  <du-input v-if="type === 'input'" v-bind="{
+  <du-input
+      v-if="type === 'input'" v-bind="{
     ...$attrs,
     ...inputProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="inputValue" @change="onControlChange" />
 
-  <du-input-number style="width: 100%;" v-else-if="type === 'number'" v-bind="{
+  <du-input-number
+      v-else-if="type === 'number'" v-bind="{
+    style: 'width: 100%;',
     ...$attrs,
     ...inputNumberProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="inputNumberValue" @change="onControlChange" />
 
-  <du-select v-else-if="type === 'select'" v-bind="{
+  <du-select
+      v-else-if="type === 'select'" v-bind="{
     ...$attrs,
     ...selectProps,
     disabled: disabled,
     readonly: readonly,
-  }" v-model="selectValue" v-model:modelLabel="label" @change="onControlChange" />
+  }" v-model="selectValue" v-model:model-label="label" @change="onControlChange" />
 
-  <du-radio v-else-if="type === 'radio'" v-bind="{
+  <du-radio
+      v-else-if="type === 'radio'" v-bind="{
     ...$attrs,
     ...radioProps,
     disabled: disabled,
     readonly: readonly,
-  }" v-model="radioValue" v-model:modelLabel="label" @change="onControlChange" />
+  }" v-model="radioValue" v-model:model-label="label" @change="onControlChange" />
 
-  <du-switch v-else-if="type === 'switch'" v-bind="{
+  <du-switch
+      v-else-if="type === 'switch'" v-bind="{
     ...$attrs,
     ...switchProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="switchValue" @change="onControlChange" />
 
-  <du-checkbox v-else-if="type === 'checkbox'" v-bind="{
+  <du-checkbox
+      v-else-if="type === 'checkbox'" v-bind="{
     ...$attrs,
     ...checkboxProps,
     readonly: readonly,
     disabled: disabled,
-  }" v-model="checkboxValue" @change="onControlChange" v-model:modelLabel="label" />
+  }" v-model="checkboxValue" v-model:model-label="label" @change="onControlChange" />
 
-  <du-date-picker v-else-if="type === 'date-picker'" v-bind="{
+  <du-date-picker
+      v-else-if="type === 'date-picker'" v-bind="{
     ...$attrs,
     ...datePickerProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="datePickerValue" @change="onControlChange" />
 
-  <du-richtext v-else-if="type === 'richtext'" v-bind="{
+  <du-richtext
+      v-else-if="type === 'richtext'" v-bind="{
     ...$attrs,
     ...richtextProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="richtextValue" @change="onControlChange" />
 
-  <du-upload v-else-if="type === 'upload'" v-bind="{
+  <du-upload
+      v-else-if="type === 'upload'" v-bind="{
     ...$attrs,
     ...uploadProps,
     readonly: readonly,
     disabled: disabled,
   }" v-model="uploadValue" @change="onControlChange" />
 
-  <du-editor v-else-if="type === 'editor'" v-bind="{
+  <du-editor
+      v-else-if="type === 'editor'" v-bind="{
     ...$attrs,
     ...editorProps,
     readonly: readonly,

@@ -1,5 +1,6 @@
 <template>
-    <el-tabs ref="tabsRef" v-bind="mergeProps($attrs, elTabsProps)" v-model="value"
+    <el-tabs
+        ref="tabsRef" v-bind="mergeProps($attrs, elTabsProps)" v-model="value"
         :class="['du-tabs', `du-tabs--${props.type}`]">
         <slot></slot>
         <teleport v-if="extraTarget && slots.extra" :to="extraTarget">
@@ -30,7 +31,8 @@ const extraTarget = ref<HTMLElement | null>(null);
 
 const elTabsProps = computed(() => {
     if (props.type === "title") {
-        const { type, ...rest } = props;
+        const rest = { ...props };
+        delete rest.type;
         return rest;
     }
 

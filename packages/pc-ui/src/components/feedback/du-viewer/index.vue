@@ -1,14 +1,18 @@
 <template>
     <Teleport to="body">
         <div v-if="visible" class="office-viewer-model">
-            <div class="office-file-content" v-loading="loading">
-                <vue-office-excel v-if="fileType === 'excel'" :src="officeUrl" @rendered="onRendered"
+            <div v-loading="loading" class="office-file-content">
+                <vue-office-excel
+                    v-if="fileType === 'excel'" :src="officeUrl" @rendered="onRendered"
                     @error="onRenderError" />
-                <vue-office-docx v-if="fileType === 'word'" :src="officeUrl" @rendered="onRendered"
+                <vue-office-docx
+                    v-if="fileType === 'word'" :src="officeUrl" @rendered="onRendered"
                     @error="onRenderError" />
-                <vue-office-pptx v-if="fileType === 'ppt'" :src="officeUrl" @rendered="onRendered"
+                <vue-office-pptx
+                    v-if="fileType === 'ppt'" :src="officeUrl" @rendered="onRendered"
                     @error="onRenderError" />
-                <vue-office-pdf v-if="fileType === 'pdf'" :src="officeUrl" @rendered="onRendered"
+                <vue-office-pdf
+                    v-if="fileType === 'pdf'" :src="officeUrl" @rendered="onRendered"
                     @error="onRenderError" />
             </div>
 

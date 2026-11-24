@@ -12,7 +12,7 @@ export function getControlProperty<T = unknown>(
     mode: "table" | "form" | "search" | "card"
 ): T {
     const key = `${mode}.${prop}` as keyof Control;
-    if (control.hasOwnProperty(key)) {
+    if (Object.prototype.hasOwnProperty.call(control, key)) {
         return control[key] as T;
     }
     return control[prop as keyof Control] as T;

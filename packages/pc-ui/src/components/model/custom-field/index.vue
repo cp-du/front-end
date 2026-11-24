@@ -17,13 +17,15 @@
                     <div class="title">已选字段段</div>
                 </div>
                 <div class="content">
-                    <VueDraggable v-model="checkedFields" :animation="150" ghostClass="ghost-item">
-                        <div class="checked-item" v-for="field in checkedFields" :key="field.name">
+                    <VueDraggable v-model="checkedFields" :animation="150" ghost-class="ghost-item">
+                        <div v-for="field in checkedFields" :key="field.name" class="checked-item">
                             <span class="iconfont-base" style="cursor: pointer;">&#xea8b;</span>
                             <div class="title">{{ field.caption }}</div>
-                            <du-select v-if="props.positionable" style="width: 80px;" size="small" v-model="field.fixed"
+                            <du-select
+                                v-if="props.positionable" v-model="field.fixed" style="width: 80px;" size="small"
                                 :options="positionOptions"></du-select>
-                            <span class="iconfont-base" style="cursor: pointer;"
+                            <span
+                                class="iconfont-base" style="cursor: pointer;"
                                 @click="onRemoveCheck(field.name)">&#xe737;</span>
                         </div>
                     </VueDraggable>

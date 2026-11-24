@@ -6,7 +6,7 @@
     </du-button>
 </template>
 <script setup lang="ts">
-import DuButton from '../components/base/du-button';
+import DuButton from '../components/basic/du-button';
 import { Sunny, Moon } from '@element-plus/icons-vue';
 import { useDark } from '@vueuse/core'
 import { inject } from 'vue'

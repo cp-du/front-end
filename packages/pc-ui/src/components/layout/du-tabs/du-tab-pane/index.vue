@@ -7,7 +7,7 @@
       <div class="du-tab-pane__content">
         <slot></slot>
       </div>
-      <div class="du-tab-pane__footer" v-if="$slots.footer">
+      <div v-if="$slots.footer" class="du-tab-pane__footer">
         <slot name="footer">
         </slot>
       </div>

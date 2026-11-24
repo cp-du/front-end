@@ -3,8 +3,9 @@
         {{ props.modelLabel || props.modelValue || '-' }}
     </template>
 
-    <el-radio-group v-else v-bind="mergeProps($attrs, props, { options: options })" :modelValue="value"
-        @update:modelValue="updateValue" @change="onRadioChange">
+    <el-radio-group
+        v-else v-bind="mergeProps($attrs, props, { options: options })" :model-value="value"
+        @update:model-value="updateValue" @change="onRadioChange">
     </el-radio-group>
 </template>
 <script setup lang="ts">

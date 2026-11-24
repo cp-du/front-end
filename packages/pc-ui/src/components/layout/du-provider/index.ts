@@ -1,4 +1,3 @@
-import type { ComponentSize } from 'element-plus';
 import DuProvider from "./index.vue";
 export type DuProviderProps = {
     locale: 'zh' | 'en';

@@ -3,8 +3,9 @@
         {{ label || value || '-' }}
     </template>
 
-    <el-select style="width: 100%;" v-else v-bind="mergeProps($attrs, props, { loading: loading, options: options })"
-        :modelValue="value" @update:modelValue="updateValue" @change="onSelectChange"
+    <el-select
+        v-else style="width: 100%;" v-bind="mergeProps($attrs, props, { loading: loading, options: options })"
+        :model-value="value" @update:model-value="updateValue" @change="onSelectChange"
         @visible-change="onDropdownVisible">
     </el-select>
 </template>

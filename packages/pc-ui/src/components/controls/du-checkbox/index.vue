@@ -2,13 +2,14 @@
     <template v-if="props.readonly">
         {{ label || value || '-' }}
     </template>
-    <el-checkbox-group v-bind="mergeProps($attrs, props, { options: options })" :modelValue="value"
-        @update:modelValue="updateValue" @change="onCheckboxChange">
+    <el-checkbox-group
+        v-bind="mergeProps($attrs, props, { options: options })" :model-value="value"
+        @update:model-value="updateValue" @change="onCheckboxChange">
     </el-checkbox-group>
 </template>
 <script setup lang="ts">
 import { mergeProps, watch, ref } from 'vue';
-import { ElCheckboxGroup, type CheckboxGroupValueType } from 'element-plus';
+import { ElCheckboxGroup } from 'element-plus';
 import type { DuCheckboxProps, DuCheckboxEmit } from './index'
 import { useDictHook } from '@/hooks'
 

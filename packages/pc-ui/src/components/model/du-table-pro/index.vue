@@ -1,34 +1,35 @@
 <template>
-  <div class="du-table-pro" :style="tableProStyle" v-loading="modelLoading">
-    <du-search-pro v-if="props.searchConfig?.enabled && controls.length > 0" v-model="pendingQuerySetting"
+  <div v-loading="modelLoading" class="du-table-pro" :style="tableProStyle">
+    <du-search-pro
+        v-if="props.searchConfig?.enabled && controls.length > 0" v-model="pendingQuerySetting"
       :reset-init-value="props.resetInitValue" :controls="controls" @search="onSearch" />
-    <div class="du-tool-bar" v-if="toobalabled" ref="toolbarRef">
+    <div v-if="toobalabled" ref="toolbarRef" class="du-tool-bar">
       <div class="left-panel">
         <slot name="toolbar-left" :insert="insertRow"></slot>
       </div>
       <div class="right-panel">
         <slot name="toolbar-right"></slot>
-        <du-button type="primary" text @click="fetchData" v-if="props.refreshConfig?.enabled">
+        <du-button v-if="props.refreshConfig?.enabled" type="primary" text @click="fetchData">
           <el-icon>
             <Refresh />
           </el-icon>
         </du-button>
-        <du-button type="primary" text v-if="props.importConfig?.enabled">
+        <du-button v-if="props.importConfig?.enabled" type="primary" text>
           <el-icon>
             <Upload />
           </el-icon>
         </du-button>
-        <du-button type="primary" text v-if="props.exportConfig?.enabled">
+        <du-button v-if="props.exportConfig?.enabled" type="primary" text>
           <el-icon>
             <Download />
           </el-icon>
         </du-button>
-        <du-button type="primary" text v-if="props.printConfig?.enabled">
+        <du-button v-if="props.printConfig?.enabled" type="primary" text>
           <el-icon>
             <Printer />
           </el-icon>
         </du-button>
-        <du-button type="primary" text v-if="props.customConfig?.enabled" @click="openCustomFieldDialog">
+        <du-button v-if="props.customConfig?.enabled" type="primary" text @click="openCustomFieldDialog">
           <el-icon>
             <Operation />
           </el-icon>
@@ -37,7 +38,8 @@
     </div>
 
     <div class="du-table-wrapper">
-      <vxe-table ref="vxeTableRef" v-bind="vxeTableProps" :size="size" :data="tableData" v-loading="dataLoading"
+      <vxe-table
+          ref="vxeTableRef" v-bind="vxeTableProps" v-loading="dataLoading" :size="size" :data="tableData"
         element-loading-text="加载中..." @checkbox-all="onCheckboxAll" @checkbox-change="onCheckboxChange"
         @radio-change="onRadioChange">
         <vxe-column v-if="props.checkType" :type="props.checkType" fixed="left" width="45"></vxe-column>
@@ -49,12 +51,13 @@
                   {{ scope.row[control.name + '_name'] || scope.row[control.name] || '-' }}
                 </slot>
               </template>
-              <template #edit="{ row, column }">
+              <template #edit="{ row }">
                 <slot :name="`edit_${control.name}`" :control="control" :form-data="row">
-                  <control-widget :modelValue="row[control.name]" @update:modelValue="(val) => row[control.name] = val"
-                    :modelLabel="row[control.name + '_name']"
-                    @update:modelLabel="(val) => row[control.name + '_name'] = val" :form-data="row" mode="table"
-                    :control="control" />
+                  <control-widget
+                      :model-value="row[control.name]" :model-label="row[control.name + '_name']"
+                    :form-data="row"
+                    mode="table" :control="control" @update:model-value="(val) => row[control.name] = val"
+                    @update:model-label="(val) => row[control.name + '_name'] = val" />
                 </slot>
               </template>
             </vxe-column>
@@ -64,8 +67,9 @@
         <!-- width operation__wrapper的宽度 + 单元格左右padding -->
         <vxe-column v-if="$slots.operation" title="操作" fixed="right" width="auto">
           <template #default="scope">
-            <slot name="operation" v-bind="scope" :validate="validate" :revertData="revertData"
-              :editable="isEditStatus(scope.row)" :setEditRow="setEditRow" :clearEdit="clearEdit"></slot>
+            <slot
+                name="operation" v-bind="scope" :validate="validate" :revert-data="revertData"
+              :editable="isEditStatus(scope.row)" :set-edit-row="setEditRow" :clear-edit="clearEdit"></slot>
           </template>
         </vxe-column>
         <template #empty>
@@ -85,12 +89,14 @@
     </div>
 
 
-    <el-pagination v-if="props.paginationConfig?.enabled" v-bind="props.paginationConfig"
+    <el-pagination
+        v-if="props.paginationConfig?.enabled" v-bind="props.paginationConfig"
       v-model:current-page="pagerState.pageIndex" v-model:page-size="pagerState.pageSize" :total="pagerState.total"
       @size-change="handleSizeChange" @current-change="handleCurrentChange" />
   </div>
 
-  <custom-field ref="customFieldDialog" :exist-controls="existControls" :positionable="true"
+  <custom-field
+      ref="customFieldDialog" :exist-controls="existControls" :positionable="true"
     @confirm="onCheckFieldsConfirm" />
 </template>
 <script setup lang="ts">
@@ -101,7 +107,7 @@ import type { VxeTableInstance, VxeTablePropTypes, VxeTableDefines } from "vxe-t
 import { ElPagination } from "element-plus";
 import { Http } from "@du/utils";
 import type { TableControl, QuerySetting } from '@/typings/model';
-import { SearchConfig, PaginationConfig, ColumnConfig, RowConfig, TreeConfig, CheckboxConfig, CellConfig, EditConfig } from './const'
+import { SearchConfig, PaginationConfig, ColumnConfig, RowConfig, CheckboxConfig, EditConfig } from './const'
 import ControlWidget from '../../controls/control-widget/index.vue'
 import type {
   DuTableProProps,
@@ -110,7 +116,7 @@ import type {
 } from "./index";
 import { getControlProperty } from '@/utils/index'
 import DuSearchPro from "../du-search-pro";
-import DuEmpty from "@/components/base/du-empty";
+import DuEmpty from "@/components/basic/du-empty";
 import { useModelHook } from '@/hooks/index'
 import CustomField from "../custom-field/index.vue";
 import type { DuProviderProps } from '@/components/layout/du-provider'
@@ -390,7 +396,7 @@ function handleCurrentChange(newPage: number) {
 }
 
 const checkedRecords = ref<NonNullable<DuTableProProps['modelValue']>>([]);
-const dataLoading = ref<Boolean>(false);
+const dataLoading = ref<boolean>(false);
 async function fetchData() {
   dataLoading.value = true;
   if (!props.url) {

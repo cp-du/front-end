@@ -1,6 +1,7 @@
 <template>
     <div class="box">
         <du-ellipsis :value="value"></du-ellipsis>
+        <el-button>123</el-button>
     </div>
 
 

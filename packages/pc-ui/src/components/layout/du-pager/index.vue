@@ -1,7 +1,7 @@
 <template>
     <div class="du-page">
         <header v-if="$slots.header || props.title || props.backable">
-            <div class="back" v-if="props.backable">
+            <div v-if="props.backable" class="back">
                 <du-button link text :icon="Back" @click="goBack">
                     返回
                 </du-button>
@@ -23,7 +23,7 @@
             </div>
 
         </main>
-        <main class="splitter" v-else>
+        <main v-else class="splitter">
             <el-splitter>
                 <el-splitter-panel :size="props.percentage">
                     <div class="left-panel">
@@ -49,8 +49,7 @@
 import { Back } from '@element-plus/icons-vue';
 import type { ComponentSize, SplitterPanelProps } from 'element-plus';
 import { useRouter } from 'vue-router';
-import DuPageTitle from './DuPageTitle.vue'
-import DuButton from '@/components/base/du-button'
+import DuButton from '@/components/basic/du-button'
 
 defineOptions({ name: 'DuPage' })
 const props = withDefaults(defineProps<{
@@ -60,6 +59,7 @@ const props = withDefaults(defineProps<{
     percentage?: SplitterPanelProps['size'];
 }>(), {
     title: '',
+    size: undefined,
     backable: false,
     percentage: '15%',
 })

@@ -1,21 +1,26 @@
 <template>
     <div v-if="!props.readonly" class="icon-select" @click="openDialog">
         <template v-if="value">
-            <span v-if="getIconType(value) === 'base'" :style="`font-size: ${props.size};user-select: none;`"
+            <span
+                v-if="getIconType(value) === 'base'" :style="`font-size: ${props.size};user-select: none;`"
                 class="iconfont-base" v-html="value ? value : '&#xe730;'"></span>
-            <svg v-else-if="getIconType(value) === 'colorfull'" :style="`font-size: ${props.size};`" class="icon"
+            <svg
+                v-else-if="getIconType(value) === 'colorfull'" :style="`font-size: ${props.size};`" class="icon"
                 aria-hidden="true">
                 <use :xlink:href="value"></use>
             </svg>
         </template>
-        <span v-else :style="`font-size: ${props.size};`" class="iconfont-base"
+        <span
+            v-else :style="`font-size: ${props.size};`" class="iconfont-base"
             v-html="value ? value : '&#xe730;'"></span>
     </div>
     <template v-else>
 
-        <span v-if="getIconType(value) === 'base'" :style="`font-size: ${props.size};user-select: none;`"
+        <span
+            v-if="getIconType(value) === 'base'" :style="`font-size: ${props.size};user-select: none;`"
             class="iconfont-base" v-html="value ? value : '&#xe730;'"></span>
-        <svg v-else-if="getIconType(value) === 'colorfull'" :style="`font-size: ${props.size};`" class="icon"
+        <svg
+            v-else-if="getIconType(value) === 'colorfull'" :style="`font-size: ${props.size};`" class="icon"
             aria-hidden="true">
             <use :xlink:href="value ? value : '#icon-default'"></use>
         </svg>
@@ -29,9 +34,11 @@
                     <span>当前选择:</span>
                     <span v-if="!peddingValue">未选择图标</span>
                     <template v-else>
-                        <span v-if="getIconType(peddingValue) === 'base'" style="font-size: 20px;user-select: none;"
+                        <span
+                            v-if="getIconType(peddingValue) === 'base'" style="font-size: 20px;user-select: none;"
                             class="iconfont-base" v-html="peddingValue ? peddingValue : '&#xe730;'"></span>
-                        <svg v-else-if="getIconType(peddingValue) === 'colorfull'" style="font-size: 20px;" class="icon"
+                        <svg
+                            v-else-if="getIconType(peddingValue) === 'colorfull'" style="font-size: 20px;" class="icon"
                             aria-hidden="true">
                             <use :xlink:href="peddingValue ? peddingValue : '#icon-default'"></use>
                         </svg>
@@ -39,7 +46,8 @@
 
                     </template>
                 </div>
-                <du-button v-if="props.clearable && peddingValue" type="text"
+                <du-button
+                    v-if="props.clearable && peddingValue" type="text"
                     @click="() => peddingValue = ''">清除</du-button>
 
 
@@ -48,18 +56,21 @@
                 <du-tabs v-model="currentTab">
                     <du-tab-pane label="基础图标" name="base">
                         <div class="icon-container">
-                            <div class="icon-item" v-for="icon in baseIcons.glyphs"
-                                @click="() => peddingValue = `&#x${icon.unicode};`" :key="icon.icon_id">
-                                <span class="item-icon iconfont-base" :title="icon.name"
-                                    v-html="`&#x${icon.unicode};`"></span>
+                            <div
+                                v-for="icon in baseIcons.glyphs" :key="icon.icon_id"
+                                class="icon-item" @click="() => peddingValue = getBaseIcon(icon.unicode)">
+                                <span
+                                    class="item-icon iconfont-base" :title="icon.name"
+                                    v-html="getBaseIcon(icon.unicode)"></span>
                                 <span class="icon-name">{{ icon.name }}</span>
                             </div>
                         </div>
                     </du-tab-pane>
                     <du-tab-pane label="彩色图标" name="colorfull">
                         <div class="icon-container">
-                            <div class="icon-item" v-for="icon in colorIcons.glyphs"
-                                @click="() => setPeddingValue(icon.name)" :key="icon.icon_id">
+                            <div
+                                v-for="icon in colorIcons.glyphs" :key="icon.icon_id"
+                                class="icon-item" @click="() => setPeddingValue(icon.name)">
                                 <svg style="font-size: 28px;" class="icon" aria-hidden="true">
                                     <use :xlink:href="`#${colorIcons.css_prefix_text}${icon.name}`"></use>
                                 </svg>
@@ -77,14 +88,18 @@
 <script setup lang="ts">
 
 import { ref, computed } from 'vue';
+
+function getBaseIcon(unicode: string) {
+    return `&#x${unicode};`;
+}
 import type { DuIconSelectProps, DuIconSelectEmits } from './index.js';
 
 import DuTabPane from '../../layout/du-tabs/du-tab-pane/index.js';
 import DuTabs from '../../layout/du-tabs/index.js';
-import DuButton from '../../base/du-button/index.js';
+import DuButton from '../../basic/du-button/index.js';
 
-import baseIcons from '@/styles/iconfont/base/iconfont.json';
-import colorIcons from '@/styles/iconfont/colorfull/iconfont.json';
+import baseIcons from '@/assets/iconfont/base/iconfont.json';
+import colorIcons from '@/assets/iconfont/colorfull/iconfont.json';
 
 defineOptions({ name: 'DuIconSelect' })
 
