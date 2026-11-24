@@ -4,3 +4,12 @@ public
 .local
 node_modules
 pnpm-lock.yaml
+
+
+**/dist/**
+**/node_modules/**
+**/auto-imports.d.ts
+**/components.d.ts
+**/.eslintrc-auto-import.json
+**/assets/iconfont/**
+pnpm-lock.yaml
